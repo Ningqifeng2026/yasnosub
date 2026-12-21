@@ -1,0 +1,60 @@
+# ===========================================================================
+#  行尾强制规则 —— 这个文件很重要，别删
+# ===========================================================================
+#
+#  背景：Windows 上的 .bat 必须用 CRLF，否则 cmd 解析不了（双击无反应）；
+#        .ps1 除了 CRLF 还必须有 UTF-8 BOM，否则 PowerShell 5.1 按 GBK 解析，
+#        含中文时会把字符串引号吃掉导致语法错误。
+#
+#  如果不写这个文件：在 Linux/macOS 上 clone 会得到 LF 行尾，
+#  那 .bat 和 .ps1 就直接坏了 —— 而且不报错、只是静默失败，极难排查。
+#
+#  text      : 视为文本，让 git 做行尾规范化
+#  eol=crlf  : 无论谁在哪台机器 clone，检出后都是 CRLF
+#  eol=lf    : 始终 LF（跨平台的源码/文档用这个）
+#  -text     : 完全不做任何转换（二进制）
+# ===========================================================================
+
+# --- 必须是 CRLF（Windows 脚本，LF 会坏）---
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.ps1   text eol=crlf
+*.psm1  text eol=crlf
+*.psd1  text eol=crlf
+
+# --- 必须是 LF（Unix 脚本，CRLF 会让 bash 报错）---
+*.sh      text eol=lf
+*.bash    text eol=lf
+# .command 是 macOS 上"能双击"的 shell 脚本。忘了钉它的话，git 会按默认
+# 转成 CRLF，到 mac 上就是 bad interpreter: No such file or directory ——
+# 而且是静默失败，双击只弹一句看不出原因的错误。
+*.command text eol=lf
+
+# --- 用 LF（跨平台源码/文档）---
+*.py    text eol=lf
+*.pyi   text eol=lf
+*.md    text eol=lf
+*.txt   text eol=lf
+*.json  text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.toml  text eol=lf
+*.cfg   text eol=lf
+*.ini   text eol=lf
+.gitignore      text eol=lf
+.gitattributes  text eol=lf
+LICENSE         text eol=lf
+
+# --- 二进制，别碰 ---
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.onnx  binary
+*.wav   binary
+*.mp3   binary
+*.zip   binary
+
+# --- 让 GitHub 语言统计别把 LICENSE 之类算进去 ---
+LICENSE linguist-vendored

@@ -1,0 +1,58 @@
+# ===== 虚拟环境 / 依赖 =====
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# ===== 模型与缓存（体积大，不进仓库）=====
+models/
+data/
+*.onnx
+*.safetensors
+*.bin
+
+# ===== ⚠️ 隐私：这些文件可能含你的会议内容或个人状态 =====
+# live_log.txt 里记录着每段识别的原文与译文！
+live_log.txt
+live_err.txt
+settings.json
+overlay_pos.txt
+# appearance.json 是用户自己的外观，可重新生成（默认值在代码里）
+appearance.json
+
+# 注意：engines.json 是参考配置，**要进仓库**
+
+# ===== 首次运行的本地状态标记 =====
+# 这两个文件只表示"这台机器上装好了"，不该跟着仓库走 ——
+# 否则别人克隆下来会被当成"已装好"，跳过整个安装流程。
+.env_ready
+.bootstrap_done
+
+# 注意：bin/ 里是自带的 uv 二进制（约 170 MB），**故意进仓库**。
+# 它是"开箱即用"的支点：让一台什么环境都没有的机器也能自己装好 Python。
+# 如果嫌仓库大，可以改成按需下载，但那样首次运行就多一步依赖网络的前置条件。
+
+# ===== 开发残留 =====
+*.bak
+*.bak[0-9]*
+# 我用 _ 前缀标记"本机调试用的脚本"，所有可执行后缀都要挡住，
+# 只挡 *.py 会漏掉 .ps1 / .sh / .bat
+_*.py
+_*.ps1
+_*.sh
+_*.bat
+_*.command
+!__init__.py
+*.tmp
+*.log
+
+# ===== 编辑器 / 系统 =====
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# ===== 测试数据集（可重新下载）=====
+tools/testdata/
+testaudio/

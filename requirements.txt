@@ -1,0 +1,32 @@
+# 运行时依赖
+# 安装建议用国内镜像：
+#   pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+#
+# 或直接跑 安装环境.ps1（会自动建 venv + 预下载模型）
+
+# --- 基础 ---
+numpy>=1.24
+soundfile>=0.12          # 读写 wav / mp3
+
+# --- 音频采集：WASAPI loopback（Windows 专用）---
+# 抓系统声音（Zoom 等）靠它。普通的 sounddevice/PyAudio 抓不到 loopback，
+# 必须用这个打过补丁的分支。
+pyaudiowpatch>=0.2.12
+
+# --- 语音识别 ---
+sherpa-onnx>=1.10        # VAD（silero）+ SenseVoice 推理
+faster-whisper>=1.0      # 通用语种兜底识别 + 语种识别
+onnx-asr[cpu,hub]>=0.9   # 加载 GigaAM（俄语专用）
+
+# --- 翻译 ---
+transformers>=4.40       # T5 / NLLB / opus-mt
+sentencepiece>=0.2       # T5 tokenizer 依赖
+torch>=2.2               # 只用于翻译模型（CPU 版够用）
+
+# --- 中文处理 ---
+# 简繁转换。注意：zhconv 是 GPLv2+，本项目因此整体采用 GPL-3.0。
+zhconv>=1.4
+
+# 不用安装的：
+#   av / ctranslate2  —— faster-whisper 的依赖，装它时会自动带上
+#   tkinter           —— Python 自带，无需安装

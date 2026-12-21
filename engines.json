@@ -1,0 +1,63 @@
+{
+  "_说明": [
+    "引擎路由配置。改这里就能换识别/翻译引擎，不用动代码。",
+    "",
+    "asr / mt：语种 -> 引擎名。查不到的语种用 default。",
+    "lid     ：语种识别引擎名；填 null 表示不做语种识别（单语种场景更快）。",
+    "engine_options：每个引擎自己的参数，接口不管内容，引擎自己解析。",
+    "",
+    "已注册的引擎：运行 `python live_subtitle.py --list-engines` 查看。",
+    "自定义引擎：把 .py 放进 plugins/ 目录，参考 plugins/example_engine.py。"
+  ],
+
+  "asr": {
+    "zh": "sensevoice",
+    "en": "sensevoice",
+    "ja": "sensevoice",
+    "ko": "sensevoice",
+    "yue": "sensevoice",
+    "ru": "gigaam",
+    "default": "whisper"
+  },
+
+  "mt": {
+    "ru": "t5",
+    "en": "t5",
+    "tr": "opus_pivot",
+    "default": "nllb"
+  },
+
+  "lid": "whisper_tiny",
+
+  "engine_options": {
+    "sensevoice": {
+      "model_dir": "models/sensevoice",
+      "num_threads": 4,
+      "use_itn": true
+    },
+    "gigaam": {
+      "model": "gigaam-v3-e2e-rnnt"
+    },
+    "whisper": {
+      "model": "Systran/faster-whisper-small",
+      "compute_type": "int8",
+      "cpu_threads": 4
+    },
+    "t5": {
+      "model": "utrobinmv/t5_translate_en_ru_zh_small_1024",
+      "beam": 2
+    },
+    "nllb": {
+      "model": "facebook/nllb-200-distilled-600M",
+      "_注意": "NLLB-200 是 CC-BY-NC-4.0，仅限非商业使用"
+    },
+    "opus_pivot": {
+      "model": "Helsinki-NLP/opus-mt-tr-en"
+    },
+    "whisper_tiny": {
+      "model": "Systran/faster-whisper-tiny",
+      "compute_type": "int8",
+      "cpu_threads": 4
+    }
+  }
+}
