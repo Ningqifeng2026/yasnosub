@@ -22,6 +22,7 @@ import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.dirname(ROOT)
+PKG = "yasnosub"  # 发行包文件名前缀 / 解压后的根目录名
 
 # ---------------------------------------------------------------- 文件划分
 
@@ -87,7 +88,7 @@ FIRST_READ = {
 1. 把整个文件夹解压到桌面或「文档」里。
    （别放在微信/QQ 的临时目录里，那些地方会被自动清理）
 
-   ⚠️ 建议用 tar.gz 那个包（live-subtitle-macos.tar.gz）：
+   ⚠️ 建议用 tar.gz 那个包（yasnosub-macos.tar.gz）：
       双击就能解压，权限会保留。
       如果用 zip 那个解压后双击报「无法执行 因为没有正确的访问权限」，
       见下面「万一双击没反应」。
@@ -111,7 +112,7 @@ FIRST_READ = {
    办法二：打开「终端」（Command+空格，输入 Terminal，回车），
            依次粘这三行，每行回车：
 
-               cd ~/Desktop/live-subtitle
+               cd ~/Desktop/yasnosub
                chmod +x 启动字幕.command
                ./启动字幕.command
 
@@ -158,18 +159,18 @@ def build_targz(files: list[str], dest: str) -> None:
 
     now = int(time.time())
     with tarfile.open(dest, "w:gz") as t:
-        root = tarfile.TarInfo("live-subtitle")
+        root = tarfile.TarInfo(PKG)
         root.type, root.mode, root.mtime = tarfile.DIRTYPE, 0o755, now
         t.addfile(root)
         for d in sorted(dirs):
-            ti = tarfile.TarInfo("live-subtitle/" + d)
+            ti = tarfile.TarInfo(PKG + "/" + d)
             ti.type, ti.mode, ti.mtime = tarfile.DIRTYPE, 0o755, now
             t.addfile(ti)
         for f in files:
             path = os.path.join(ROOT, f.replace("/", os.sep))
             if not os.path.exists(path):
                 continue
-            ti = tarfile.TarInfo("live-subtitle/" + f)
+            ti = tarfile.TarInfo(PKG + "/" + f)
             ti.size = os.path.getsize(path)
             ti.mtime = now
             ti.mode = 0o755 if f in NEED_EXEC else 0o644
@@ -179,7 +180,7 @@ def build_targz(files: list[str], dest: str) -> None:
                 t.addfile(ti, src)
         # 先看我.txt
         data = FIRST_READ["macos"].encode("utf-8")
-        ti = tarfile.TarInfo("live-subtitle/先看我.txt")
+        ti = tarfile.TarInfo(PKG + "/先看我.txt")
         ti.size, ti.mode, ti.mtime = len(data), 0o644, now
         import io as _io
         t.addfile(ti, _io.BytesIO(data))
@@ -195,10 +196,10 @@ def tracked_files() -> list[str]:
 def build(platform: str) -> str:
     if platform == "windows":
         drop = MAC_ONLY
-        prefix = "live-subtitle-windows"
+        prefix = PKG + "-windows"
     else:
         drop = WIN_ONLY
-        prefix = "live-subtitle-macos"
+        prefix = PKG + "-macos"
 
     # 仓库里同时存了两套平台的「先看我」文档和一个入口索引；
     # 发行包里的 先看我.txt 由 FIRST_READ 现场生成，这三份都不进包
@@ -216,7 +217,7 @@ def build(platform: str) -> str:
             path = os.path.join(ROOT, f.replace("/", os.sep))
             if not os.path.exists(path):
                 continue
-            arc = "live-subtitle/" + f
+            arc = PKG + "/" + f
             if f in NEED_EXEC:
                 # 显式写执行位（0o100755 = 普通文件 + rwxr-xr-x）
                 zi = zipfile.ZipInfo.from_file(path, arc)
@@ -232,7 +233,7 @@ def build(platform: str) -> str:
                 z.write(path, arc)
             total += os.path.getsize(path)
         # 先看我.txt 放在最外层文件夹里，解压后第一眼就能看到
-        zi = zipfile.ZipInfo("live-subtitle/先看我.txt")
+        zi = zipfile.ZipInfo(PKG + "/先看我.txt")
         zi.external_attr = 0o100644 << 16
         zi.compress_type = zipfile.ZIP_DEFLATED
         z.writestr(zi, FIRST_READ[platform].encode("utf-8"))

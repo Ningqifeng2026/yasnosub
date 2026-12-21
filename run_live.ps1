@@ -1,5 +1,5 @@
 ﻿# ============================================================================
-#  本地实时双语字幕  ——  启动器
+#  Yasno · 俄语实时双语字幕  ——  启动器
 #
 #  双击「启动字幕.bat」即可。启动时会先弹出选择界面（语种 / 音频来源），
 #  选择会被记住，下次自动带上。
@@ -26,7 +26,7 @@ $env:PYTHONIOENCODING = 'utf-8'
 
 Write-Host ""
 Write-Host "================================================================" -ForegroundColor Cyan
-Write-Host "  本地实时双语字幕" -ForegroundColor Cyan
+Write-Host "  Yasno · 俄语实时双语字幕" -ForegroundColor Cyan
 Write-Host "  本地运行 · 纯 CPU · 只被动采集，绝不播放任何声音" -ForegroundColor Cyan
 Write-Host "================================================================" -ForegroundColor Cyan
 Write-Host ""

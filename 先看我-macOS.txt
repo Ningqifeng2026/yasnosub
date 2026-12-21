@@ -3,7 +3,7 @@ macOS 版 —— 怎么用
 1. 把整个文件夹解压到桌面或「文档」里。
    （别放在微信/QQ 的临时目录里，那些地方会被自动清理）
 
-   ⚠️ 建议用 tar.gz 那个包（live-subtitle-macos.tar.gz）：
+   ⚠️ 建议用 tar.gz 那个包（yasnosub-macos.tar.gz）：
       双击就能解压，权限会保留。
       如果用 zip 那个解压后双击报「无法执行 因为没有正确的访问权限」，
       见下面「万一双击没反应」。
@@ -27,7 +27,7 @@ macOS 版 —— 怎么用
    办法二：打开「终端」（Command+空格，输入 Terminal，回车），
            依次粘这三行，每行回车：
 
-               cd ~/Desktop/live-subtitle
+               cd ~/Desktop/yasnosub
                chmod +x 启动字幕.command
                ./启动字幕.command
 

@@ -1,4 +1,4 @@
-﻿# 本地实时双语字幕 —— 环境引导（Windows）
+﻿# Yasno · 俄语实时双语字幕 —— 环境引导（Windows）
 #
 # 由 启动字幕.bat 调用。这一步必须在「机器上还没有 Python」的前提下工作，
 # 所以只能用包里自带的 uv 二进制：
@@ -39,7 +39,7 @@ if ((Test-Path $vp) -and (Test-Path $stamp) -and (Test-Path $stampModels)) {
 }
 
 Rule
-Say "  本地实时双语字幕 —— 首次运行准备"
+Say "  Yasno · 俄语实时双语字幕 —— 首次运行准备"
 Say ""
 Say "  这一步会自动完成："
 Say "    · 下载一个独立的 Python（不用你去装，也不用管理员权限）"

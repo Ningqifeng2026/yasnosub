@@ -1,27 +1,28 @@
-# 本地实时双语字幕
+# Yasno（ясно）· 俄语实时双语字幕
 
-![本地实时双语字幕 · 纯 CPU · 100% 本地运行 · 俄语专项适配](docs/banner.png)
+![Yasno（ясно）· 俄语实时双语字幕 · 纯 CPU · 100% 本地运行](docs/banner.png)
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/Ningqifeng2026/live-subtitle?label=release&color=0ea5e9)](https://github.com/Ningqifeng2026/live-subtitle/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Ningqifeng2026/live-subtitle/total?label=downloads&color=22c55e)](https://github.com/Ningqifeng2026/live-subtitle/releases)
-[![Stars](https://img.shields.io/github/stars/Ningqifeng2026/live-subtitle?color=f59e0b)](https://github.com/Ningqifeng2026/live-subtitle/stargazers)
+[![Release](https://img.shields.io/github/v/release/Ningqifeng2026/yasnosub?label=release&color=0ea5e9)](https://github.com/Ningqifeng2026/yasnosub/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Ningqifeng2026/yasnosub/total?label=downloads&color=22c55e)](https://github.com/Ningqifeng2026/yasnosub/releases)
+[![Stars](https://img.shields.io/github/stars/Ningqifeng2026/yasnosub?color=f59e0b)](https://github.com/Ningqifeng2026/yasnosub/stargazers)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-64748b)](#下载与安装)
 [![CPU only](https://img.shields.io/badge/GPU-not%20required-16a34a)](#三个核心卖点)
 [![100% local](https://img.shields.io/badge/data-100%25%20local-0891b2)](#隐私与免责)
 [![Russian](https://img.shields.io/badge/%E4%BF%84%E8%AF%AD%E4%B8%93%E9%A1%B9%E9%80%82%E9%85%8D-GigaAM--v3_%2B_T5-7c3aed)](#三个核心卖点)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](#环境要求)
 
-**抓系统声音或麦克风 → 本地识别 + 翻译 → 置顶半透明悬浮窗实时看中文字幕。**
+**听完，就 ясно。** Yasno（俄语 `ясно`，读作“亚斯诺”，意思是**“明白了”**）——
+抓系统声音或麦克风 → 本地识别 + 翻译 → 置顶半透明悬浮窗实时看中文字幕。
 
-**74 种语种**（中 / 英 / 俄 / 日 / 韩 / 德 / 法 / 西 / 阿…… → 简体中文）· **俄语专项适配**（GigaAM-v3 识别 + T5 俄→中）· **纯 CPU** · **全部本地** · **GPL-3.0**
+**俄语专项适配**（GigaAM-v3 识别 + T5 俄→中）· **也支持 74 种语种**（中 / 英 / 日 / 韩 / 德 / 法 / 西 / 阿……）· **纯 CPU** · **全部本地** · **GPL-3.0**
 
 > 不占显卡，不上传任何音频或文本。**装好后运行时不联网**；首次安装需联网下载依赖与模型（约 2–3 GB），预留约 6–7 GB 磁盘。
 
-**适合**：俄语课堂、组会、访谈想实时看懂；Windows 网课 / 会议 / 视频字幕。
+**适合**：在俄留学、学俄语，想实时看懂俄语课、组会、访谈的人；也适合 Windows 网课 / 会议 / 视频字幕。
 **不适合**：需要逐字准确的会议纪要、专业同传，或强噪声远场多人场景 —— 见[已知限制](#已知限制)。
 
-**直接下载**：[Windows x64 · 18.4 MB](https://github.com/Ningqifeng2026/live-subtitle/releases/latest/download/live-subtitle-windows.zip) ｜ [macOS / Linux `.tar.gz` · 55.8 MB](https://github.com/Ningqifeng2026/live-subtitle/releases/latest/download/live-subtitle-macos.tar.gz) ｜ [macOS / Linux `.zip` · 56.1 MB](https://github.com/Ningqifeng2026/live-subtitle/releases/latest/download/live-subtitle-macos.zip) ｜ [全部发行版](https://github.com/Ningqifeng2026/live-subtitle/releases)
+**直接下载**：[Windows x64 · 18.6 MB](https://github.com/Ningqifeng2026/yasnosub/releases/latest/download/yasnosub-windows.zip) ｜ [macOS / Linux `.tar.gz` · 56.0 MB](https://github.com/Ningqifeng2026/yasnosub/releases/latest/download/yasnosub-macos.tar.gz) ｜ [macOS / Linux `.zip` · 56.3 MB](https://github.com/Ningqifeng2026/yasnosub/releases/latest/download/yasnosub-macos.zip) ｜ [全部发行版](https://github.com/Ningqifeng2026/yasnosub/releases)
 
 ### 目录
 
@@ -161,11 +162,11 @@ class MyASR(ASREngine):
 
 | 平台 | 文件 | 大小（v1.0.0） | 启动方式 |
 |---|---|---|---|
-| **Windows 10 / 11 x64** | `live-subtitle-windows.zip` | 18.4 MB | 解压后双击 `启动字幕.bat` |
-| **macOS / Linux**（推荐） | `live-subtitle-macos.tar.gz` | 55.8 MB | 保留脚本可执行位 |
-| **macOS / Linux**（zip） | `live-subtitle-macos.zip` | 56.1 MB | 解压后按下方命令补权限 |
+| **Windows 10 / 11 x64** | `yasnosub-windows.zip` | 18.4 MB | 解压后双击 `启动字幕.bat` |
+| **macOS / Linux**（推荐） | `yasnosub-macos.tar.gz` | 55.8 MB | 保留脚本可执行位 |
+| **macOS / Linux**（zip） | `yasnosub-macos.zip` | 56.1 MB | 解压后按下方命令补权限 |
 
-三个文件都在 [Releases](https://github.com/Ningqifeng2026/live-subtitle/releases/latest) 页面；发行说明里有 SHA-256 校验和。
+三个文件都在 [Releases](https://github.com/Ningqifeng2026/yasnosub/releases/latest) 页面；发行说明里有 SHA-256 校验和。
 
 > **GitHub 的 zip 下载可能丢失可执行位**。macOS / Linux 首选 `.tar.gz`；若用 `.zip` 解压后双击 `启动字幕.command` 提示没有权限，在终端执行：
 > `chmod +x 启动字幕.command 启动字幕.sh run-macos.sh install-macos.sh`

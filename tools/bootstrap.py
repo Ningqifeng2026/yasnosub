@@ -139,7 +139,7 @@ def fetch(url: str, dest: str, min_bytes: int, label: str) -> bool:
     got = 0
     t0 = time.time()
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "live-subtitle"})
+        req = urllib.request.Request(url, headers={"User-Agent": "yasnosub"})
         with urllib.request.urlopen(req, timeout=60) as r, open(tmp, "wb") as f:
             total = int(r.headers.get("Content-Length") or 0)
             last = 0.0
@@ -367,7 +367,7 @@ def main() -> int:
 
     endpoint = probe_endpoint(args.hf_endpoint)
     rule("=")
-    say("  本地实时双语字幕 —— 首次运行准备")
+    say("  Yasno · 俄语实时双语字幕 —— 首次运行准备")
     say("  要下载约 1.6 GB 模型；中断了直接重跑本窗口，已下好的会跳过。")
     rule("=")
 
