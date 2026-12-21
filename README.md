@@ -1,21 +1,49 @@
 # 本地实时双语字幕
 
-> **74 种语言可选 · 纯 CPU 运行 · 全部本地 · 不上传任何数据**
->
-> 中 / 英 / 俄 / 日 / 韩 / 德 / 法 / 西 / 阿 …… → 简体中文
+![本地实时双语字幕 · 纯 CPU · 100% 本地运行 · 俄语专项适配](docs/banner.png)
 
-一个实时字幕工具：抓系统声音（Zoom 等）或麦克风，本地识别 + 翻译成中文，
-以置顶半透明悬浮窗实时显示。
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/Ningqifeng2026/live-subtitle?label=release&color=0ea5e9)](https://github.com/Ningqifeng2026/live-subtitle/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Ningqifeng2026/live-subtitle/total?label=downloads&color=22c55e)](https://github.com/Ningqifeng2026/live-subtitle/releases)
+[![Stars](https://img.shields.io/github/stars/Ningqifeng2026/live-subtitle?color=f59e0b)](https://github.com/Ningqifeng2026/live-subtitle/stargazers)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-64748b)](#下载与安装)
+[![CPU only](https://img.shields.io/badge/GPU-not%20required-16a34a)](#三个核心卖点)
+[![100% local](https://img.shields.io/badge/data-100%25%20local-0891b2)](#隐私与免责)
+[![Russian](https://img.shields.io/badge/%E4%BF%84%E8%AF%AD%E4%B8%93%E9%A1%B9%E9%80%82%E9%85%8D-GigaAM--v3_%2B_T5-7c3aed)](#三个核心卖点)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](#环境要求)
 
-**不占用显卡 · 不需要联网 · 不上传任何音频或文本。**
+**抓系统声音或麦克风 → 本地识别 + 翻译 → 置顶半透明悬浮窗实时看中文字幕。**
 
-> **三平台都能实时抓** —— Windows 用系统自带的 WASAPI loopback；
-> macOS / Linux 需先装一个虚拟声卡（BlackHole / PulseAudio monitor），
-> 见[快速开始](#快速开始)。识别、翻译、字幕窗三平台完全一致。
+**74 种语种**（中 / 英 / 俄 / 日 / 韩 / 德 / 法 / 西 / 阿…… → 简体中文）· **俄语专项适配**（GigaAM-v3 识别 + T5 俄→中）· **纯 CPU** · **全部本地** · **GPL-3.0**
 
-> **俄语深度优化** · **引擎模块化接入** · **高度自定义** —— 详见下方[三个核心卖点](#三个核心卖点)
+> 不占显卡，不上传任何音频或文本。**装好后运行时不联网**；首次安装需联网下载依赖与模型（约 2–3 GB），预留约 6–7 GB 磁盘。
 
-> 只用被动采集音频，绝不会播放任何声音。
+**适合**：俄语课堂、组会、访谈想实时看懂；Windows 网课 / 会议 / 视频字幕。
+**不适合**：需要逐字准确的会议纪要、专业同传，或强噪声远场多人场景 —— 见[已知限制](#已知限制)。
+
+**直接下载**：[Windows x64 · 18.4 MB](https://github.com/Ningqifeng2026/live-subtitle/releases/latest/download/live-subtitle-windows.zip) ｜ [macOS / Linux `.tar.gz` · 55.8 MB](https://github.com/Ningqifeng2026/live-subtitle/releases/latest/download/live-subtitle-macos.tar.gz) ｜ [macOS / Linux `.zip` · 56.1 MB](https://github.com/Ningqifeng2026/live-subtitle/releases/latest/download/live-subtitle-macos.zip) ｜ [全部发行版](https://github.com/Ningqifeng2026/live-subtitle/releases)
+
+### 目录
+
+- [下载与安装](#下载与安装)
+- [三个核心卖点](#三个核心卖点)
+- [为什么做这个](#为什么做这个)
+- [实测性能](#实测性能)
+- [功能](#功能)
+- [macOS / Linux 说明](#macos--linux-说明)
+- [环境要求](#环境要求)
+- [架构](#架构)
+- [扩展：接入你自己的模型](#扩展接入你自己的模型)
+- [外观自定义](#外观自定义)
+- [踩过的坑（可能对你有用）](#踩过的坑可能对你有用)
+- [已知限制](#已知限制)
+- [隐私与免责](#隐私与免责)
+- [许可](#许可)
+- [作者](#作者)
+- [贡献](#贡献)
+- [致谢](#致谢)
+
+---
 
 ## 三个核心卖点
 
@@ -85,15 +113,6 @@ class MyASR(ASREngine):
 
 ---
 
-## 截图
-
-<!-- 建议放 3 张：① 悬浮窗 + 暗色临时字幕 ② 外观设置面板 ③ 语种选择界面 -->
-
-| 悬浮窗（暗色 = 正在说，白色 = 已定稿） | 外观设置面板 |
-|---|---|
-| _(待补截图)_ | _(待补截图)_ |
-
----
 
 ## 为什么做这个
 
@@ -135,7 +154,21 @@ class MyASR(ASREngine):
 
 ---
 
-## 快速开始
+
+## 下载与安装
+
+### 选哪个文件
+
+| 平台 | 文件 | 大小（v1.0.0） | 启动方式 |
+|---|---|---|---|
+| **Windows 10 / 11 x64** | `live-subtitle-windows.zip` | 18.4 MB | 解压后双击 `启动字幕.bat` |
+| **macOS / Linux**（推荐） | `live-subtitle-macos.tar.gz` | 55.8 MB | 保留脚本可执行位 |
+| **macOS / Linux**（zip） | `live-subtitle-macos.zip` | 56.1 MB | 解压后按下方命令补权限 |
+
+三个文件都在 [Releases](https://github.com/Ningqifeng2026/live-subtitle/releases/latest) 页面；发行说明里有 SHA-256 校验和。
+
+> **GitHub 的 zip 下载可能丢失可执行位**。macOS / Linux 首选 `.tar.gz`；若用 `.zip` 解压后双击 `启动字幕.command` 提示没有权限，在终端执行：
+> `chmod +x 启动字幕.command 启动字幕.sh run-macos.sh install-macos.sh`
 
 ### 双击就行
 
@@ -182,11 +215,12 @@ chmod +x install-macos.sh && ./install-macos.sh
 
 这两个脚本是"想自己看着办"的路径；日常用双击就够了。
 
-### macOS / Linux（离线模式）
+---
 
-macOS 和 Linux 上**识别、翻译、悬浮字幕全部可用**，只有一件事不行：
-**抓系统声音**。那是 Windows 的 WASAPI loopback 专有接口，别的系统没这个口子
-（不是没做，是系统层面拿不到），所以这两个平台上用「喂文件」的方式跑。
+## macOS / Linux 说明
+
+**macOS 和 Linux 上识别、翻译、悬浮字幕窗、麦克风全部可用，开箱即用。**
+只有**实时抓系统声音**（会议声音）需要先装一个虚拟声卡（见下一节）；在那之前可以直接用麦克风，或用「喂文件」的方式跑：
 
 ```bash
 # 双击「启动字幕.command」即可（会自动装好环境、下好模型，然后用样例演示）
@@ -279,6 +313,7 @@ pactl list short sources | grep monitor     # 找到 <设备>.monitor
 
 ---
 
+
 ## 功能
 
 - **74 种语种** —— 常用四种有专用优化通路；其余走通用识别 + NLLB-200 翻译（**按需加载**，不选就不下载）
@@ -290,44 +325,48 @@ pactl list short sources | grep monitor     # 找到 <设备>.monitor
 - **中文处理到位** —— 简繁统一、中英混说、语气词保留都做过
 - **纯 CPU** —— 不需要独立显卡，核显和 NPU 完全不占用
 - **下载源自动挑** —— pip 源可指定；模型源在 huggingface.co 和 hf-mirror.com 之间自动选通的，国内不用翻墙，海外也不用绕路
-- **跨平台** —— Windows 全功能；macOS / Linux 可跑离线模式（识别+翻译+字幕窗）
+- **跨平台** —— Windows 开箱即用完整功能；macOS / Linux 的识别 / 翻译 / 字幕窗 / 麦克风全可用，实时抓系统声音需虚拟声卡（见 [macOS / Linux 说明](#macos--linux-说明)）
 - **可诊断** —— 每 2 秒记录电平、VAD 状态、延迟分解、丢弃计数，出问题查得出来
 
 
 ---
 
+
 ## 环境要求
 
 | | |
 |---|---|
-| 系统 | Windows 10 / 11（完整功能）；**macOS / Linux 可跑离线模式**，见上 |
-| Python | **3.10+**（实测 3.14 可用）|
+| 系统 | Windows 10 / 11（完整功能）；macOS / Linux（识别、翻译、字幕窗、麦克风、离线文件全可用；实时抓系统声音需虚拟声卡，见 [macOS / Linux 说明](#macos--linux-说明)）|
+| Python | **3.10+**（实测 3.14 可用）；正常使用**不用自己装**，自带 uv 会准备独立的 Python 3.12 |
 | 内存 | 建议 16GB+（32GB 更宽裕）|
 | 显卡 | **不需要** —— 纯 CPU 运行 |
 | 电源 | **建议插电** —— 实测电池模式下性能差约 **3 倍** |
 | 磁盘 | 约 6–7 GB（依赖 1.3GB + 模型 1.6GB + 缓存 3GB）|
+| 网络 | **首次安装需联网**（依赖 + 模型约 2–3 GB）；装好后运行时无需联网 |
 
 ---
 
 ## 架构
 
-```
-采集（WASAPI loopback / 麦克风）
-   ↓  重采样到 16kHz 单声道
-VAD 分段（sherpa-onnx silero）+ 低能量切分 + 强制切断
-   ↓  同时快照给「流式临时结果」线程
-语种识别（faster-whisper-tiny；单语种时跳过）
-   ↓
-   ├─ 俄语   → GigaAM-v3
-   ├─ 中/英/日/韩/粤 → SenseVoice
-   └─ 其他   → faster-whisper
-   ↓
-翻译（仅英/俄/土等需要；中文直通）
-   ├─ en / ru → T5（beam=2）
-   ├─ tr      → opus-mt-tr-en → T5
-   └─ 其他    → NLLB-200（按需加载）
-   ↓
-置顶悬浮字幕窗（tkinter）
+```mermaid
+flowchart TD
+    A["采集：WASAPI loopback / 麦克风 / 虚拟声卡"] --> B["重采样到 16 kHz 单声道"]
+    B --> C["VAD 分段（sherpa-onnx silero）+ 低能量切分 + 强制切断"]
+    C -.->|快照| I["流式临时结果（暗色字幕）"]
+    C --> D["语种识别（faster-whisper-tiny；单语种时跳过）"]
+    D -->|俄语| E["GigaAM-v3"]
+    D -->|中 / 英 / 日 / 韩 / 粤| F["SenseVoice"]
+    D -->|其他语种| G["faster-whisper"]
+    E --> H["翻译（仅需要时；中文直通）"]
+    F --> H
+    G --> H
+    H -->|en / ru| J["T5（beam=2）"]
+    H -->|tr| K["opus-mt-tr-en → T5"]
+    H -->|其他语种| L["NLLB-200（按需加载）"]
+    J --> M["置顶悬浮字幕窗（tkinter）"]
+    K --> M
+    L --> M
+    I --> M
 ```
 
 **按需加载**：没选中的语种，对应引擎根本不会加载 —— 只选中文时启动只要 4 秒。
@@ -370,6 +409,7 @@ python live_subtitle.py --list-engines      # 列出所有已注册引擎（含�
 
 ---
 
+
 ## 外观自定义
 
 **可视化面板**：启动界面左下角点「⚙ 外观设置」，
@@ -388,6 +428,7 @@ python live_subtitle.py --appearance-preset cinema   # 电影字幕风
 
 ---
 
+
 ## 踩过的坑（可能对你有用）
 
 这些坑都很隐蔽，**不报错、只是静默失败**：
@@ -405,6 +446,7 @@ python live_subtitle.py --appearance-preset cinema   # 电影字幕风
 | **切换音频设备后彻底失效** | 有进度条但没字幕 | WASAPI 流绑定设备编号；需看门狗 + 重建 PyAudio |
 
 ---
+
 
 ## 已知限制
 
@@ -425,6 +467,7 @@ python live_subtitle.py --appearance-preset cinema   # 电影字幕风
 
 ---
 
+
 ## 隐私与免责
 
 - ✅ **完全本地运行**：所有识别与翻译都在本机完成，**不上传任何音频或文本**
@@ -435,6 +478,7 @@ python live_subtitle.py --appearance-preset cinema   # 电影字幕风
   本项目不打包该模型，由用户自行下载
 
 ---
+
 
 ## 许可
 
@@ -463,12 +507,16 @@ Copyright (C) 2026 大连逍遥游咨询服务有限公司
 用于第三方分发的权利。把官方 pkg 打进我们的发行包属于转发他们的
 "保留所有权利"安装包，因此改成让用户从官方源下载。
 
-（注意：GitHub 把这个仓库的许可证标成 `NOASSERTION / Other`，
-只看仓库首页是看不出这些限制的。）
+> 注：BlackHole 仓库在 GitHub 上被标成 `NOASSERTION / Other`，只看仓库首页看不出这些限制。
+> 本项目自身的 `LICENSE` 为 GPL-3.0 官方原文（逐字未改）。
+
+---
 
 ## 作者
 
 **宁岐风** · 版权归 **大连逍遥游咨询服务有限公司** 所有
+
+---
 
 ## 贡献
 
@@ -481,6 +529,7 @@ Copyright (C) 2026 大连逍遥游咨询服务有限公司
 
 
 ---
+
 
 ## 致谢
 
