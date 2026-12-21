@@ -438,7 +438,8 @@ python live_subtitle.py --appearance-preset cinema   # 电影字幕风
 
 ## 许可
 
-**GPL-3.0** —— 见 [LICENSE](LICENSE)。
+**GPL-3.0** —— 见 [LICENSE](LICENSE)。`LICENSE` 为 GNU GPL v3.0 官方原文（逐字未改动），
+中文版权与授权声明见 [COPYRIGHT.md](COPYRIGHT.md)。
 
 ```
 Copyright (C) 2026 大连逍遥游咨询服务有限公司
