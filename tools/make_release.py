@@ -200,7 +200,12 @@ def build(platform: str) -> str:
         drop = WIN_ONLY
         prefix = "live-subtitle-macos"
 
-    files = [f for f in tracked_files() if f not in drop]
+    # 仓库里同时存了两套平台的「先看我」文档和一个入口索引；
+    # 发行包里的 先看我.txt 由 FIRST_READ 现场生成，这三份都不进包
+    # （否则会出现同名重复条目，且包里混进另一个平台的说明）。
+    docs = {"先看我.txt", "先看我-Windows.txt", "先看我-macOS.txt"}
+
+    files = [f for f in tracked_files() if f not in drop and f not in docs]
     dest = os.path.join(OUT_DIR, prefix + ".zip")
     if os.path.exists(dest):
         os.remove(dest)
