@@ -1,0 +1,70 @@
+# ============================================================================
+#  本地实时双语字幕 —— macOS / Linux 依赖
+#
+#  和 requirements.txt 的区别（就一处，但很关键）：
+#    ✗ 去掉了 pyaudiowpatch
+#      WASAPI loopback 是 Windows 专有接口，macOS/Linux 上装了也没用，
+#      而且缺 PortAudio 头文件时会编译失败，把整个安装卡住。
+#      所以 mac 上**只能离线模式**：喂音频文件跑识别+翻译+字幕。见 README。
+#
+#  装法（国内镜像）：
+#      python3 -m venv .venv && source .venv/bin/activate
+#      pip install -r requirements-macos.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+#
+#  或者省事点，直接跑：
+#      chmod +x install-macos.sh && ./install-macos.sh
+# ============================================================================
+
+# --- 基础 ---
+numpy>=1.24
+soundfile>=0.12          # 读写 wav / flac / ogg；mp3 由 libsndfile 1.1+ 支持
+
+# --- 音频采集（macOS / Linux 专用）---
+# PortAudio 的 Python 绑定。Windows 上用的是 pyaudiowpatch（那个能抓
+# WASAPI loopback），所以这份清单里没有它 —— 见 requirements.txt。
+#
+# macOS 想抓**系统声音**（开会时最需要的那路）还需要装一个虚拟声卡：
+#     brew install --cask blackhole-2ch
+# 装完它就是个普通输入设备，sounddevice 按普通输入设备读即可。
+# 没装也能用，只是只能抓麦克风（--source mic）。
+sounddevice>=0.4
+
+# --- 语音识别 ---
+sherpa-onnx>=1.10        # VAD（silero）+ SenseVoice 模型
+faster-whisper>=1.0      # 通用语种识别 + 语种识别（LID）
+onnx-asr[cpu,hub]>=0.9   # GigaAM（俄语专用，管线里效果最好的那个）
+onnxruntime>=1.17        # 上面的 onnx 系推理后端
+
+# --- 翻译 ---
+transformers>=4.40       # T5 / NLLB-200 / opus-mt
+sentencepiece>=0.2       # T5 tokenizer 依赖
+torch>=2.2               # 翻译模型用；Apple Silicon 走 MPS，Intel Mac 走 CPU
+
+# --- 中文处理 ---
+# 繁转简。注意 zhconv 是 GPLv2+，本项目整体也是 GPL-3.0。
+zhconv>=1.4
+
+# ============================================================================
+#  容易踩的坑
+#
+#  1) tkinter 必须有，否则悬浮字幕窗起不来。
+#     - python.org 下载的官方安装包：自带 ✅
+#     - Homebrew 的 python：**不自带** ❌，要额外装：
+#           brew install python-tk
+#       装完验证：python3 -c "import tkinter; print(tkinter.TkVersion)"
+#     - conda / miniconda：自带 ✅
+#
+#  2) 别用系统自带的 /usr/bin/python3
+#     那是 Apple 给 Xcode 用的，版本旧、还不能随便装包。
+#     用 python.org 的安装包或者 brew install python@3.12。
+#
+#  3) 首次跑会下载模型（约 1.2 GB）
+#     install-macos.sh 已经预下了。如果中途断了，重跑一遍即可，已下好的会跳过。
+#     下载源会自动挑通的（huggingface.co / hf-mirror.com），也可以自己设
+#     HF_ENDPOINT 强制指定。pip 同理，用 PIP_INDEX 环境变量。
+#
+#  4) Apple Silicon 和 Intel 的 torch 轮子不一样
+#     pip 会自动挑对的那个，不用手动指定。装完可以用
+#         python3 -c "import torch;print(torch.__version__, torch.backends.mps.is_available())"
+#     看看 MPS（苹果的 GPU 加速）有没有生效。
+# ============================================================================
