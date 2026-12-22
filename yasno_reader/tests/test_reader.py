@@ -227,6 +227,9 @@ def test_analyzer_inflected_word_restores_lemma(analyzer):
 
 
 def test_analyzer_name_lookup_from_corpus(analyzer):
+    from yasno_reader import dictionary as _dict_mod
+    if _dict_mod._corpus_module() is None:
+        pytest.skip("yasno-corpus 语料库未安装（可选依赖：pip install git+https://github.com/Ningqifeng2026/yasno-corpus.git）")
     card = analyzer.analyze_word("Пушкина")
     assert card["lemma"] == "Пушкин"            # 专名保留大写
     assert card["zh"] == "普希金"

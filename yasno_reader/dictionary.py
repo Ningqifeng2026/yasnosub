@@ -11,6 +11,7 @@
 
 from __future__ import annotations
 
+import importlib
 import os
 import sys
 from functools import lru_cache
@@ -126,24 +127,31 @@ def get_dictionary() -> Dictionary:
 
 @lru_cache(maxsize=1)
 def _corpus_module():
-    """尝试加载同仓库的 corpus 包（专名译名库）；不可用返回 None。"""
-    try:
-        import corpus  # type: ignore
+    """尝试加载俄汉语料库（独立项目 yasno-corpus，包名 yasno_corpus）；不可用返回 None。
 
-        return corpus
-    except Exception:
-        pass
+    查找顺序：已安装的 yasno_corpus → 旧包名 corpus → 同级目录 ..\\yasno-corpus
+    → 旧位置 <仓库根>\\corpus。找不到时阅读器照常工作，只是没有专名规范译名。
+    """
+    for name in ("yasno_corpus", "corpus"):
+        try:
+            return importlib.import_module(name)
+        except Exception:
+            pass
     here = os.path.dirname(os.path.abspath(__file__))
     repo_root = os.path.dirname(here)
-    if os.path.isdir(os.path.join(repo_root, "corpus")):
-        if repo_root not in sys.path:
-            sys.path.append(repo_root)
-        try:
-            import corpus  # type: ignore
-
-            return corpus
-        except Exception:
-            return None
+    for path in (
+        os.path.join(os.path.dirname(repo_root), "yasno-corpus"),
+        repo_root,
+    ):
+        if not os.path.isdir(path):
+            continue
+        if path not in sys.path:
+            sys.path.append(path)
+        for name in ("yasno_corpus", "corpus"):
+            try:
+                return importlib.import_module(name)
+            except Exception:
+                pass
     return None
 
 
