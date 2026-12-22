@@ -1,0 +1,24 @@
+# Yasno Reader（俄语精读阅读器）额外依赖
+# 只有用阅读器才需要；字幕主程序不需要这些。
+# 安装：pip install -r requirements-reader.txt
+
+# —— 必需 ——
+pymorphy3>=2.0
+pymorphy3-dicts-ru
+fastapi>=0.110
+uvicorn>=0.27
+
+# —— 可选：自动重音（不装则退回内置重音表）——
+# ruaccent>=1.6
+# torch>=2.0
+
+# —— 可选：读 PDF ——
+# pypdf>=4.0
+
+# —— 可选：整句翻译（另需自备 T5 模型，设环境变量 YASNO_T5_MODEL）——
+# transformers>=4.40
+# sentencepiece
+
+# —— 跑测试 ——
+# pytest
+# httpx

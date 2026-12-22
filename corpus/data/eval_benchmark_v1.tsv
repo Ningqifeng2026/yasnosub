@@ -1,0 +1,33 @@
+id	ru	zh	tags	license	source
+ev-0001	Вчера вечером мы с друзьями ходили в кино.	昨天晚上我和朋友们去看电影了。	colloquial|short	CC-BY-4.0	yasno-original
+ev-0002	Он родился в небольшой деревне под Москвой.	他出生在莫斯科郊外的一个小村庄里。	place|preposition	CC-BY-4.0	yasno-original
+ev-0003	Пушкин написал много известных стихотворений и поэм.	普希金写了许多著名的诗和长诗。	name	CC-BY-4.0	yasno-original
+ev-0004	Эта книга была переведена с русского на китайский язык.	这本书是从俄语翻译成汉语的。	case|preposition	CC-BY-4.0	yasno-original
+ev-0005	Мне нужно купить два билета до Санкт-Петербурга.	我需要买两张去圣彼得堡的票。	numeral|place|term	CC-BY-4.0	yasno-original
+ev-0006	Я не могу прийти на встречу, потому что заболел.	我不能来开会了，因为我病了。	negation|colloquial	CC-BY-4.0	yasno-original
+ev-0007	Сколько времени ты обычно тратишь на дорогу до работы?	你上班路上一般要花多长时间？	word_order|colloquial	CC-BY-4.0	yasno-original
+ev-0008	Он выше своего старшего брата на целую голову.	他比他哥哥高出一整个头。	case|idiom	CC-BY-4.0	yasno-original
+ev-0009	Несмотря на усталость, она продолжала работать.	尽管很累，她还是继续工作。	aspect|preposition	CC-BY-4.0	yasno-original
+ev-0010	На столе лежала записка от мамы.	桌上放着妈妈留的一张字条。	case|preposition	CC-BY-4.0	yasno-original
+ev-0011	Мы должны были встретиться у входа в музей.	我们本应在博物馆入口处见面。	long|preposition	CC-BY-4.0	yasno-original
+ev-0012	У него не было ни времени, ни желания спорить.	他既没有时间，也没有争论的意愿。	negation|particle	CC-BY-4.0	yasno-original
+ev-0013	Чем больше он читал, тем меньше понимал.	他越读越不明白。	word_order|polysemy	CC-BY-4.0	yasno-original
+ev-0014	Она попросила меня закрыть окно, потому что ей было холодно.	她请我把窗户关上，因为她觉得冷。	colloquial|long	CC-BY-4.0	yasno-original
+ev-0015	По-моему, это решение правильное.	我认为这个决定是正确的。	particle|colloquial	CC-BY-4.0	yasno-original
+ev-0016	Как только он пришёл домой, сразу лёг спать.	他一回到家就马上睡下了。	word_order|colloquial	CC-BY-4.0	yasno-original
+ev-0017	В прошлом году в стране открылось несколько новых университетов.	去年全国新开办了几所大学。	numeral|term	CC-BY-4.0	yasno-original
+ev-0018	Сервер временно недоступен, попробуйте позже.	服务器暂时无法访问，请稍后再试。	term|short	CC-BY-4.0	yasno-original
+ev-0019	Он работает инженером уже десять лет.	他已经当了十年工程师。	case|numeral	CC-BY-4.0	yasno-original
+ev-0020	Никто не знал, что произошло на самом деле.	没有人知道到底发生了什么。	negation|polysemy	CC-BY-4.0	yasno-original
+ev-0021	Летом в этом городе много туристов.	夏天这座城市有很多游客。	term|short	CC-BY-4.0	yasno-original
+ev-0022	Я бы с удовольствием поехал с вами, но не могу.	我很想和您一起去，但我不能。	particle|negation	CC-BY-4.0	yasno-original
+ev-0023	Этот актовый зал рассчитан на пятьсот человек.	这个礼堂可容纳五百人。	numeral|long	CC-BY-4.0	yasno-original
+ev-0024	Поезд прибывает на второй путь в семь часов утра.	火车早上七点到达第二站台。	numeral|term	CC-BY-4.0	yasno-original
+ev-0025	Он сказал, что вернётся, но так и не вернулся.	他说会回来，却始终没有回来。	negation|particle	CC-BY-4.0	yasno-original
+ev-0026	Дождь шёл всю ночь, и к утру дороги стали мокрыми.	雨下了一整夜，到早上路面都湿透了。	aspect|long	CC-BY-4.0	yasno-original
+ev-0027	Мой дедушка был учителем русского языка и литературы.	我爷爷曾是俄语和文学老师。	case|term	CC-BY-4.0	yasno-original
+ev-0028	Нет ничего лучше чашки горячего чая в морозный день.	寒冬里没有什么比得上一杯热茶。	idiom|negation	CC-BY-4.0	yasno-original
+ev-0029	Она живёт в Москве, а её родители — в деревне.	她住在莫斯科，而她的父母住在乡下。	place|punct	CC-BY-4.0	yasno-original
+ev-0030	Программисты компании работают над новой версией приложения.	公司的程序员们正在开发新版本的应用程序。	term|long	CC-BY-4.0	yasno-original
+ev-0031	Вчера он опоздал на работу на целых полчаса.	昨天他上班足足迟到了半个小时。	numeral|colloquial	CC-BY-4.0	yasno-original
+ev-0032	У меня нет ни малейшего представления об этом.	对此我毫无头绪。	negation|idiom	CC-BY-4.0	yasno-original

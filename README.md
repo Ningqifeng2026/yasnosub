@@ -34,6 +34,7 @@
 - [macOS / Linux 说明](#macos--linux-说明)
 - [环境要求](#环境要求)
 - [架构](#架构)
+- [配套项目：Yasno Reader 与开放俄汉语料库](#配套项目yasno-reader-与开放俄汉语料库)
 - [扩展：接入你自己的模型](#扩展接入你自己的模型)
 - [外观自定义](#外观自定义)
 - [踩过的坑（可能对你有用）](#踩过的坑可能对你有用)
@@ -371,6 +372,28 @@ flowchart TD
 ```
 
 **按需加载**：没选中的语种，对应引擎根本不会加载 —— 只选中文时启动只要 4 秒。
+
+---
+
+## 配套项目：Yasno Reader 与开放俄汉语料库
+
+主程序负责"听"，仓库里另外两个独立子包负责"读"和"数据"，同样**本地离线、不上传文本**：
+
+| 包 | 做什么 | 入口 |
+|---|---|---|
+| [`yasno_reader/`](yasno_reader/README.md) | **俄语精读阅读器**：导入 EPUB / TXT / Markdown / HTML / PDF，点词看 **变格还原 + 重音 + 中文释义 + 语法格**，生词一键导出 Anki | `python -m yasno_reader serve`（浏览器）<br>`python -m yasno_reader analyze "…"`（命令行）|
+| [`corpus/`](corpus/README.md) | **开放俄汉平行语料库（数据 CC-BY-4.0）**：专名 473 / 术语 183 / 不变格词 82 / 例句 65 / 评测集 32 + BLEU/chrF 评测脚本 + SQLite/JSONL 发行产物 | `python -m corpus.validate`<br>`python -m corpus.evaluate --hyp 你的译文.jsonl` |
+
+用精读功能只需再装一小套本地依赖（约 60 MB，不需要显卡）：
+
+```bash
+pip install -r requirements-reader.txt          # pymorphy3 + fastapi + uvicorn
+pip install ruaccent torch                      # 可选：自动标重音；不装就只用内置重音表
+pip install pypdf                               # 可选：读 PDF
+```
+
+> 只有在阅读器里点词查询时才依赖这些包；**字幕主程序的安装与运行完全不受影响**。
+> 详细说明：[yasno_reader/README.md](yasno_reader/README.md) ｜ [corpus/README.md](corpus/README.md)。
 
 ---
 

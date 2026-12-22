@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yasno Reader · 俄语精读</title>
+<style>
+  :root{
+    --bg:#f4f5fa; --card:#ffffff; --ink:#1e2230; --muted:#6b7280; --line:#e3e6ef;
+    --accent:#2f56e0; --accent-soft:#e9eeff; --warm:#fff4e0; --warm-ink:#8a5a00;
+    --ok:#0e7a4f; --shadow:0 1px 2px rgba(20,30,60,.06), 0 8px 24px rgba(20,30,60,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px 18px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  .brand{font-size:18px;letter-spacing:.2px}
+  .brand b{font-weight:700}
+  .brand .tag{font-size:12px;color:var(--muted);margin-left:6px}
+  .health{font-size:12px;color:var(--muted);text-align:right}
+  .health b{color:var(--ok);font-weight:600}
+  main{display:grid;grid-template-columns:280px minmax(0,1fr) 340px;gap:14px;padding:14px;align-items:start}
+  .sidebar,.panel{position:sticky;top:62px;max-height:calc(100vh - 76px);overflow:auto;display:flex;flex-direction:column;gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.4px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;border:1px solid var(--line);
+    background:#fff;color:var(--ink);border-radius:9px;padding:8px 12px;font-size:14px;font-family:inherit;transition:.15s}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{filter:brightness(1.08);color:#fff}
+  .btn.ghost{color:var(--muted)}
+  .btn[disabled]{opacity:.5;cursor:default}
+  .btn.block{width:100%}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .hint{font-size:12px;color:var(--muted);margin-top:8px}
+  details summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:10px;user-select:none}
+  textarea{width:100%;height:120px;margin-top:8px;border:1px solid var(--line);border-radius:9px;padding:8px;
+    font:inherit;resize:vertical;background:#fbfcff}
+  .reader{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 28px;min-height:70vh;box-shadow:var(--shadow)}
+  .doc-title{font-size:20px;font-weight:700;margin:0 0 4px}
+  .doc-meta{font-size:12px;color:var(--muted);margin-bottom:10px}
+  .chapnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+  .chapnav .cur{font-size:13px;color:var(--muted)}
+  .chap-title{font-size:16px;font-weight:600;margin:18px 0 8px;color:#2a3550}
+  .sent{font-family:Georgia,"PT Serif","Times New Roman",serif;font-size:21px;line-height:2.05;margin:0 0 6px;
+    word-break:break-word;letter-spacing:.1px}
+  .w{cursor:pointer;border-radius:5px;padding:1px 1px;transition:background .12s}
+  .w:hover{background:var(--accent-soft)}
+  .w.active{background:#ffe7a8;box-shadow:0 0 0 1px #f0c14b inset}
+  .empty{color:var(--muted);text-align:center;padding:60px 20px;font-size:15px}
+  .empty.small{padding:30px 10px;font-size:13px}
+  ul#wordList{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:260px;overflow:auto}
+  ul#wordList li{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;background:#f8f9fd;font-size:14px}
+  ul#wordList .lw{font-family:Georgia,serif;font-size:15px;cursor:pointer;white-space:nowrap}
+  ul#wordList .lz{color:var(--muted);font-size:12px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  ul#wordList .x{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:16px;line-height:1;padding:0 2px}
+  ul#wordList .x:hover{color:#c0392b}
+  #wordCount{display:inline-block;min-width:22px;text-align:center;background:var(--accent-soft);color:var(--accent);
+    border-radius:10px;padding:0 6px;font-size:12px;margin-left:4px}
+  /* 释义卡 */
+  #card .big{font-family:Georgia,"PT Serif",serif;font-size:34px;line-height:1.4;margin:0 0 2px;word-break:break-word}
+  #card .src{font-size:11px;color:var(--muted);margin-bottom:10px}
+  #card .src .warn{color:var(--warm-ink);background:var(--warm);border-radius:6px;padding:1px 6px}
+  #card .lemma{font-size:14px;margin:8px 0;padding:8px 10px;background:#f8f9fd;border-radius:9px}
+  #card .lemma .lab{color:var(--muted);font-size:12px;margin-right:4px}
+  #card .lemma .lem{font-family:Georgia,serif;font-size:18px}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .chip{font-size:12px;background:var(--accent-soft);color:#2a3f9e;border-radius:20px;padding:2px 9px}
+  .chip.name{background:#e6f6ee;color:#0e7a4f}
+  .chip.gray{background:#eef0f5;color:var(--muted)}
+  #card .zh{font-size:18px;font-weight:600;margin:10px 0 2px;color:#17306e}
+  #card .zh small{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+  #card .none{color:var(--muted);font-size:13px;margin:10px 0}
+  #card .ex{margin:10px 0 0;padding:9px 11px;border-left:3px solid #d7defa;background:#fafbff;border-radius:0 9px 9px 0;font-size:14px}
+  #card .ex .ru{font-family:Georgia,serif;font-size:16px}
+  #card .ex .zh{font-size:13px;font-weight:400;color:var(--muted);margin:2px 0 0}
+  #card .actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  #card details{margin-top:12px;font-size:13px}
+  #card details .p{margin:4px 0;color:var(--muted)}
+  #card details .p b{color:var(--ink);font-weight:500}
+  .legend{font-size:12px;color:var(--muted);line-height:1.8}
+  @media (max-width:1020px){
+    main{grid-template-columns:1fr}
+    .sidebar,.panel{position:static;max-height:none}
+    .reader{padding:16px}
+    .sent{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>Ясно</b> Reader<span class="tag">俄语精读 · 变格还原 · 重音 · 中文释义 · Anki</span></div>
+  <div class="health" id="health">检查服务中…</div>
+</header>
+<main>
+  <aside class="sidebar">
+    <section class="card">
+      <h3>导入</h3>
+      <label class="btn block">打开 EPUB / TXT / HTML / PDF
+        <input id="file" type="file" accept=".epub,.txt,.md,.markdown,.html,.htm,.xhtml,.pdf" hidden>
+      </label>
+      <details>
+        <summary>或者粘贴一段俄语</summary>
+        <textarea id="paste" placeholder="把俄语文本粘贴到这里，然后点「开始阅读」…"></textarea>
+        <button class="btn primary block" id="pasteBtn" style="margin-top:8px">开始阅读</button>
+      </details>
+      <div class="hint">文件只发给本机 127.0.0.1 的阅读服务，不联网、不上传。</div>
+    </section>
+
+    <section class="card">
+      <h3>生词本 <span id="wordCount">0</span></h3>
+      <ul id="wordList"></ul>
+      <div class="row" style="margin-top:10px">
+        <button class="btn primary" id="exportBtn">导出 Anki (.tsv)</button>
+        <button class="btn ghost" id="clearBtn">清空</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>图例</h3>
+      <div class="legend">
+        重音符号（如 кни́га）表示已确认的重音；<br>
+        灰色「重音待确认」表示词典和模型都没把握，不会乱标；<br>
+        释义来自内置核心词典 + 专名译名库（离线），未收录会直接说明。
+      </div>
+    </section>
+  </aside>
+
+  <section class="reader" id="reader">
+    <div id="empty" class="empty">左侧导入一本书，或者粘贴一段俄语开始精读。<br>点击任意单词，查看重音、原形、变格和中文释义。</div>
+    <div id="doc" hidden></div>
+  </section>
+
+  <aside class="panel">
+    <section class="card" id="panelCard">
+      <div id="cardEmpty" class="empty small">点一个单词 👈<br>这里会显示它的释义卡</div>
+      <div id="card" hidden></div>
+    </section>
+  </aside>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var WORD_RE = /([А-Яа-яЁё][А-Яа-яЁё\-']*)/;
+  var STORE_KEY = "yasno_reader_words_v1";
+  var $ = function(id){ return document.getElementById(id); };
+
+  var state = {
+    doc: null,          // /api/import 返回的 Document JSON
+    chapter: 0,
+    cache: new Map(),   // 小写词形 -> 分析结果
+    words: loadWords(), // 生词本
+    activeEl: null,
+    activeWord: "",
+    activeContext: ""
+  };
+
+  // ------------------------------------------------------------ 生词本存取
+  function loadWords(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    }catch(e){ return []; }
+  }
+  function saveWords(){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state.words)); }catch(e){}
+    renderWordList();
+  }
+  function isSaved(key){
+    return state.words.some(function(w){ return (w.key || "").toLowerCase() === key; });
+  }
+
+  // ------------------------------------------------------------ 健康检查
+  function loadHealth(){
+    fetch("/api/health").then(function(r){ return r.json(); }).then(function(h){
+      var stress = h.stress_backend === "ruaccent" ? "ruaccent 神经重音" : "离线词典重音";
+      $("health").innerHTML = "";
+      var b = document.createElement("b");
+      b.textContent = "● 服务正常";
+      $("health").appendChild(b);
+      $("health").appendChild(document.createTextNode(
+        "  v" + h.version + " · " + h.morph + " · " + stress + " · 词典 " + h.dict_size + " 词" +
+        (h.t5_configured ? " · T5 已配置" : "")
+      ));
+    }).catch(function(){
+      $("health").textContent = "无法连接本机服务（请确认 python -m yasno_reader serve 正在运行）";
+    });
+  }
+
+  // ------------------------------------------------------------ 导入
+  function importBlob(blob, name){
+    if(!blob || !blob.size){ alert("文件是空的"); return; }
+    $("empty").textContent = "正在解析 " + name + " …";
+    $("empty").hidden = false;
+    $("doc").hidden = true;
+    fetch("/api/import?name=" + encodeURIComponent(name), { method: "POST", body: blob })
+      .then(function(r){
+        if(!r.ok){ return r.json().then(function(j){ throw new Error(j.detail || ("HTTP " + r.status)); }); }
+        return r.json();
+      })
+      .then(function(doc){
+        state.doc = doc;
+        state.chapter = 0;
+        renderDoc();
+      })
+      .catch(function(err){
+        $("empty").textContent = "导入失败：" + err.message;
+      });
+  }
+
+  // ------------------------------------------------------------ 渲染正文
+  function renderDoc(){
+    var doc = state.doc;
+    if(!doc){ return; }
+    var wrap = $("doc");
+    wrap.innerHTML = "";
+    $("empty").hidden = true;
+    wrap.hidden = false;
+
+    var h = document.createElement("h2");
+    h.className = "doc-title";
+    h.textContent = doc.title || "未命名";
+    wrap.appendChild(h);
+
+    var meta = document.createElement("div");
+    meta.className = "doc-meta";
+    meta.textContent = (doc.source_format || "").toUpperCase() + " · " + doc.chapters.length + " 章 · " + doc.sentence_count + " 句";
+    wrap.appendChild(meta);
+
+    if(doc.chapters.length > 1){
+      var nav = document.createElement("div");
+      nav.className = "chapnav";
+      var prev = document.createElement("button");
+      prev.className = "btn"; prev.textContent = "← 上一章";
+      prev.disabled = state.chapter <= 0;
+      prev.onclick = function(){ state.chapter = Math.max(0, state.chapter - 1); renderDoc(); };
+      var next = document.createElement("button");
+      next.className = "btn"; next.textContent = "下一章 →";
+      next.disabled = state.chapter >= doc.chapters.length - 1;
+      next.onclick = function(){ state.chapter = Math.min(doc.chapters.length - 1, state.chapter + 1); renderDoc(); };
+      var cur = document.createElement("span");
+      cur.className = "cur";
+      cur.textContent = "第 " + (state.chapter + 1) + " / " + doc.chapters.length + " 章";
+      nav.appendChild(prev); nav.appendChild(cur); nav.appendChild(next);
+      wrap.appendChild(nav);
+    }
+
+    var chap = doc.chapters[state.chapter] || { title: "", sentences: [] };
+    if(chap.title){
+      var ct = document.createElement("div");
+      ct.className = "chap-title";
+      ct.textContent = chap.title;
+      wrap.appendChild(ct);
+    }
+    chap.sentences.forEach(function(sent){
+      wrap.appendChild(renderSentence(sent));
+    });
+    if(!chap.sentences.length){
+      var e = document.createElement("div");
+      e.className = "empty";
+      e.textContent = "这一章没有可读的句子。";
+      wrap.appendChild(e);
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderSentence(text){
+    var p = document.createElement("p");
+    p.className = "sent";
+    var parts = String(text).split(WORD_RE);
+    for(var i = 0; i < parts.length; i++){
+      var piece = parts[i];
+      if(!piece){ continue; }
+      if(i % 2 === 1){
+        var span = document.createElement("span");
+        span.className = "w";
+        span.setAttribute("data-w", piece);
+        span.textContent = piece;
+        p.appendChild(span);
+      }else{
+        p.appendChild(document.createTextNode(piece));
+      }
+    }
+    return p;
+  }
+
+  // ------------------------------------------------------------ 点词分析
+  function onReaderClick(ev){
+    var t = ev.target;
+    if(!t || !t.classList || !t.classList.contains("w")){ return; }
+    selectWord(t);
+  }
+
+  function selectWord(el){
+    if(state.activeEl){ state.activeEl.classList.remove("active"); }
+    state.activeEl = el;
+    el.classList.add("active");
+    var word = el.getAttribute("data-w") || "";
+    var sentEl = el.closest ? el.closest(".sent") : null;
+    state.activeWord = word;
+    state.activeContext = sentEl ? sentEl.textContent : "";
+    var key = word.toLowerCase();
+    if(state.cache.has(key)){
+      showCard(state.cache.get(key));
+      return;
+    }
+    $("cardEmpty").hidden = true;
+    $("card").hidden = false;
+    $("card").innerHTML = "";
+    var loading = document.createElement("div");
+    loading.className = "empty small";
+    loading.textContent = "分析中…";
+    $("card").appendChild(loading);
+    fetch("/api/analyze", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: word })
+    }).then(function(r){ return r.json(); }).then(function(data){
+      var item = (data.items || [])[0] || null;
+      state.cache.set(key, item);
+      if(state.activeWord.toLowerCase() === key){ showCard(item); }
+    }).catch(function(err){
+      $("card").textContent = "分析失败：" + err.message;
+    });
+  }
+
+  // ------------------------------------------------------------ 释义卡
+  function stressLabel(src){
+    switch(src){
+      case "forms": return "重音：内置词形表（人工校对）";
+      case "lexicon": return "重音：内置词典";
+      case "transfer": return "重音：由原形推得（词干迁移）";
+      case "ruaccent": return "重音：ruaccent 模型（结合上下文）";
+      case "yo": return "重音：ё 自带重音";
+      case "single-vowel": return "重音：单音节词，唯一元音";
+      default: return "重音待确认";
+    }
+  }
+
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if(cls){ n.className = cls; }
+    if(text !== undefined && text !== null){ n.textContent = text; }
+    return n;
+  }
+
+  function showCard(item){
+    var card = $("card");
+    card.innerHTML = "";
+    $("cardEmpty").hidden = true;
+    card.hidden = false;
+    if(!item){
+      card.appendChild(el("div", "empty small", "这个词无法分析（不是俄语单词？）"));
+      return;
+    }
+    var accented = item.accented || item.surface || state.activeWord;
+    var big = el("div", "big", accented);
+    card.appendChild(big);
+
+    var src = el("div", "src");
+    if(item.stress_source === "unknown"){
+      var w = el("span", "warn", "重音待确认（词典和模型都没把握，宁缺毋滥）");
+      src.appendChild(w);
+    }else if(item.stress_source === "transfer"){
+      var w2 = el("span", "warn", stressLabel("transfer"));
+      src.appendChild(w2);
+    }else{
+      src.textContent = stressLabel(item.stress_source);
+    }
+    card.appendChild(src);
+
+    // 原形 + 语法
+    if(item.lemma){
+      var lemmaBox = el("div", "lemma");
+      lemmaBox.appendChild(el("span", "lab", "原形"));
+      lemmaBox.appendChild(el("span", "lem", item.lemma_accented || item.lemma));
+      card.appendChild(lemmaBox);
+      var chips = el("div", "chips");
+      if(item.pos_zh){ chips.appendChild(el("span", "chip", item.pos_zh)); }
+      (item.grammar_zh || []).forEach(function(g){ chips.appendChild(el("span", "chip", g)); });
+      if(item.is_name){ chips.appendChild(el("span", "chip name", "专名 · " + (item.name_kind || ""))); }
+      if(item.is_indeclinable){ chips.appendChild(el("span", "chip gray", "不变格")); }
+      card.appendChild(chips);
+    }
+
+    // 释义
+    if(item.zh){
+      var zh = el("div", "zh");
+      zh.textContent = item.zh;
+      if(item.zh_alt){ zh.appendChild(el("small", null, "也作：" + item.zh_alt)); }
+      card.appendChild(zh);
+      var gs = item.gloss_source === "corpus-names" ? "释义来源：专名译名库（corpus）" : "释义来源：内置核心词典";
+      card.appendChild(el("div", "src", gs));
+    }else{
+      var none = el("div", "none", "内置词典未收录这个词的释义（不是翻译错误，只是没收录）。");
+      card.appendChild(none);
+    }
+    if(item.note){
+      card.appendChild(el("div", "src", "备注：" + item.note));
+    }
+
+    // 例句
+    (item.examples || []).forEach(function(ex){
+      var box = el("div", "ex");
+      box.appendChild(el("div", "ru", ex.ru || ""));
+      if(ex.zh){ box.appendChild(el("div", "zh", ex.zh)); }
+      card.appendChild(box);
+    });
+    // 没有词典例句时，用当前阅读的句子当语境
+    if(!(item.examples || []).length && state.activeContext){
+      var ctx = el("div", "ex");
+      ctx.appendChild(el("div", "ru", state.activeContext));
+      ctx.appendChild(el("div", "zh", "当前句（语境）"));
+      card.appendChild(ctx);
+    }
+
+    // 操作
+    var actions = el("div", "actions");
+    var key = (item.surface || state.activeWord).toLowerCase();
+    var addBtn = el("button", "btn primary", isSaved(key) ? "✓ 已在生词本" : "＋ 加入生词本");
+    addBtn.disabled = isSaved(key);
+    addBtn.onclick = function(){
+      var ex = (item.examples && item.examples[0]) || null;
+      state.words.unshift({
+        key: key,
+        word: item.surface || state.activeWord,
+        accented: item.accented || item.surface || state.activeWord,
+        lemma: item.lemma || "",
+        lemma_accented: item.lemma_accented || item.lemma || "",
+        pos_zh: item.pos_zh || "",
+        zh: item.zh || "",
+        zh_alt: item.zh_alt || "",
+        examples: item.examples || [],
+        context: ex ? "" : (state.activeContext || "")
+      });
+      saveWords();
+      addBtn.textContent = "✓ 已在生词本";
+      addBtn.disabled = true;
+    };
+    actions.appendChild(addBtn);
+
+    var speakBtn = el("button", "btn", "🔊 朗读");
+    speakBtn.onclick = function(){ speak(item.lemma_accented || item.lemma || item.surface || ""); };
+    actions.appendChild(speakBtn);
+    card.appendChild(actions);
+
+    // 其他候选解析
+    if((item.parses || []).length > 1){
+      var det = document.createElement("details");
+      det.appendChild(el("summary", null, "其他可能的解析（" + item.parses.length + " 个）"));
+      item.parses.slice(1).forEach(function(p){
+        var row = el("div", "p");
+        row.appendChild(el("b", null, p.lemma + "  "));
+        row.appendChild(document.createTextNode(p.tag_zh + " · 置信度 " + p.score));
+        det.appendChild(row);
+      });
+      card.appendChild(det);
+    }
+  }
+
+  function speak(text){
+    if(!text){ return; }
+    if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音朗读"); return; }
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text.replace(/\u0301/g, "").replace(/\+/g, ""));
+      u.lang = "ru-RU";
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    }catch(e){ alert("朗读失败：" + e.message); }
+  }
+
+  // ------------------------------------------------------------ 生词本 UI
+  function renderWordList(){
+    var ul = $("wordList");
+    ul.innerHTML = "";
+    $("wordCount").textContent = String(state.words.length);
+    if(!state.words.length){
+      ul.appendChild(el("li", null, "还没有生词，点词加入。"));
+      return;
+    }
+    state.words.forEach(function(w, idx){
+      var li = document.createElement("li");
+      var lw = el("span", "lw", w.accented || w.word || "");
+      lw.title = "查看释义";
+      lw.onclick = function(){
+        var key = (w.word || "").toLowerCase();
+        var item = state.cache.get(key);
+        if(item){ state.activeWord = key; showCard(item); return; }
+        fetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: w.word || w.accented }) })
+          .then(function(r){ return r.json(); })
+          .then(function(d){ var it = (d.items || [])[0] || null; state.cache.set(key, it); showCard(it); });
+      };
+      li.appendChild(lw);
+      li.appendChild(el("span", "lz", w.zh || "（未收录）"));
+      var x = el("button", "x", "×");
+      x.title = "移除";
+      x.onclick = function(){ state.words.splice(idx, 1); saveWords(); };
+      li.appendChild(x);
+      ul.appendChild(li);
+    });
+  }
+
+  function exportAnki(){
+    if(!state.words.length){ alert("生词本是空的"); return; }
+    var cards = state.words.map(function(w){
+      var ex = (w.examples && w.examples[0]) || null;
+      return {
+        word: w.word, accented: w.accented, lemma: w.lemma, lemma_accented: w.lemma_accented,
+        pos_zh: w.pos_zh, zh: w.zh, zh_alt: w.zh_alt,
+        example: ex ? ex.ru : (w.context || ""),
+        example_zh: ex ? ex.zh : ""
+      };
+    });
+    fetch("/api/export/anki", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ cards: cards })
+    }).then(function(r){
+      if(!r.ok){ return r.json().then(function(j){ throw new Error(j.detail || ("HTTP " + r.status)); }); }
+      return r.blob();
+    }).then(function(blob){
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "yasno_reader_anki.tsv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 3000);
+    }).catch(function(err){ alert("导出失败：" + err.message); });
+  }
+
+  // ------------------------------------------------------------ 事件绑定
+  $("file").addEventListener("change", function(ev){
+    var f = ev.target.files && ev.target.files[0];
+    if(f){ importBlob(f, f.name); }
+    ev.target.value = "";
+  });
+  $("pasteBtn").addEventListener("click", function(){
+    var text = $("paste").value || "";
+    if(!text.trim()){ alert("先粘贴一段俄语文本"); return; }
+    importBlob(new Blob([text], { type: "text/plain;charset=utf-8" }), "pasted.txt");
+  });
+  $("reader").addEventListener("click", onReaderClick);
+  $("exportBtn").addEventListener("click", exportAnki);
+  $("clearBtn").addEventListener("click", function(){
+    if(!state.words.length){ return; }
+    if(confirm("清空生词本（" + state.words.length + " 个词）？此操作不可撤销。")){
+      state.words = [];
+      saveWords();
+    }
+  });
+  document.addEventListener("keydown", function(ev){
+    if(ev.key === "Escape" && state.activeEl){
+      state.activeEl.classList.remove("active");
+      state.activeEl = null;
+      state.activeWord = "";
+    }
+  });
+
+  loadHealth();
+  renderWordList();
+})();
+</script>
+</body>
+</html>

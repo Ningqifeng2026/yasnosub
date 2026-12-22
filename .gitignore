@@ -44,6 +44,7 @@ _*.sh
 _*.bat
 _*.command
 !__init__.py
+!__main__.py
 *.tmp
 *.log
 
@@ -56,3 +57,11 @@ desktop.ini
 # ===== 测试数据集（可重新下载）=====
 tools/testdata/
 testaudio/
+
+# ===== 语料库 / Yasno Reader 的数据文件要进仓库（覆盖上面的 data/ 规则）=====
+!corpus/data/
+!corpus/data/**
+!yasno_reader/data/
+!yasno_reader/data/**
+corpus/dist/
+corpus/sources/

@@ -206,7 +206,16 @@ def build(platform: str) -> str:
     # （否则会出现同名重复条目，且包里混进另一个平台的说明）。
     docs = {"先看我.txt", "先看我-Windows.txt", "先看我-macOS.txt"}
 
-    files = [f for f in tracked_files() if f not in drop and f not in docs]
+    # 开发用文件不进发行包：单元测试、语料库抓取脚本与缓存目录
+    dev_prefixes = ("corpus/tests/", "yasno_reader/tests/")
+
+    files = [
+        f for f in tracked_files()
+        if f not in drop and f not in docs
+        and not f.startswith(dev_prefixes)
+        and not f.startswith("corpus/dist/")
+        and not f.startswith("corpus/sources/")
+    ]
     dest = os.path.join(OUT_DIR, prefix + ".zip")
     if os.path.exists(dest):
         os.remove(dest)
