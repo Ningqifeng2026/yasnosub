@@ -207,8 +207,9 @@ def build(platform: str) -> str:
     docs = {"先看我.txt", "先看我-Windows.txt", "先看我-macOS.txt"}
 
     # 开发用文件不进发行包：单元测试、语料库抓取脚本与缓存目录
-    # （开放俄汉语料库已拆分为独立项目 yasno-corpus，本仓库不再包含 corpus/）
-    dev_prefixes = ("yasno_reader/tests/",)
+    # （开放俄汉语料库已拆分为独立项目 yasno-corpus；阅读器已拆分为独立项目 yasno-reader，
+    # 本仓库不再包含 corpus/ 与 yasno_reader/）
+    dev_prefixes = ()
 
     files = [
         f for f in tracked_files()

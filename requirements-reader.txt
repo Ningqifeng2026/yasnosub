@@ -1,12 +1,10 @@
-# Yasno Reader（俄语精读阅读器）额外依赖
+# Yasno Reader（俄语精读阅读器）—— 独立项目 https://github.com/Ningqifeng2026/yasno-reader
 # 只有用阅读器才需要；字幕主程序不需要这些。
 # 安装：pip install -r requirements-reader.txt
+# 装好后可用 `yasno-reader serve` 或 `python -m yasno_reader serve`。
 
-# —— 必需 ——
-pymorphy3>=2.0
-pymorphy3-dicts-ru
-fastapi>=0.110
-uvicorn>=0.27
+# —— 阅读器本体（自动带上 pymorphy3 / fastapi / uvicorn）——
+yasno-reader @ git+https://github.com/Ningqifeng2026/yasno-reader.git
 
 # —— 可选：自动重音（不装则退回内置重音表）——
 # ruaccent>=1.6
@@ -19,6 +17,5 @@ uvicorn>=0.27
 # transformers>=4.40
 # sentencepiece
 
-# —— 跑测试 ——
-# pytest
-# httpx
+# —— 可选：专名规范译名（yasno-corpus 独立仓库）——
+# yasno-corpus @ git+https://github.com/Ningqifeng2026/yasno-corpus.git
