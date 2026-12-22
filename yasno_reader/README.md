@@ -4,14 +4,18 @@
 > **原形（变格还原）+ 重音 + 中文释义 + 语法格**，顺手把生词一键导进 Anki。
 >
 > 与 Yasno 字幕主程序同一理念：**本地、离线、不上传文本**。它是仓库里的独立子包，
-> 不影响字幕主程序；共享的是同一份俄汉译名/术语语料（[`corpus/`](../corpus/README.md)）。
+> 不影响字幕主程序；专名规范译名来自独立姊妹项目
+> [**yasno-corpus**](https://github.com/Ningqifeng2026/yasno-corpus)（可选依赖，未安装时自动降级）。
+>
+> **Yasno 家族**：听（[Yasno / yasnosub](https://github.com/Ningqifeng2026/yasnosub)）· 读（**Yasno Reader**，本包）·
+> 查（[yasno-corpus](https://github.com/Ningqifeng2026/yasno-corpus)）· 练（[yasno-drill](https://github.com/Ningqifeng2026/yasno-drill)）。
 
 | | |
 |---|---|
 | 解决问题 | 读俄语原文时，每个词都要查"这个词是哪个词变的、重音在哪、什么意思" |
 | 形态还原 | [pymorphy3](https://github.com/no-plagiarism/pymorphy3)（OpenCorpora 词典，俄语词形变化）|
 | 重音 | 内置词形重音表 + 词典迁移 + 可选 [ruaccent](https://github.com/Neech Sainio/ruaccent)（不装也能用，见下文"重音来源"）|
-| 中文释义 | 核心词典 578 词 + `corpus/data/names.tsv`（473 条专名/地名/机构）+ `corpus/data/terms.tsv`（183 条术语）|
+| 中文释义 | 核心词典 578 词（`data/dict_core.tsv`）+ `yasno-corpus` 专名/地名/机构规范译名 734 条（可选）|
 | 文档格式 | EPUB / TXT / Markdown / HTML / 纯文本型 PDF |
 | 导出 | Anki 制表符 TSV（`#separator:Tab` 头，可直接"文件 → 导入"）|
 | 界面 | 本地网页（FastAPI，单文件前端，无外部 CDN 资源），三栏：生词本 / 阅读 / 释义卡 |
@@ -158,7 +162,7 @@ pymorphy 只看单词，有几个高频坑用简单规则修掉了（`Analyzer._
 查找顺序：
 
 1. `data/dict_core.tsv`（按原形查）——`gloss_source = "core-dict"`；
-2. `corpus/data/names.tsv`（仅当 pymorphy 判定为专名/地名/机构名）——`gloss_source = "corpus-names"`，
+2. `yasno-corpus` 的 `names.tsv`（仅当 pymorphy 判定为专名/地名/机构名）——`gloss_source = "corpus-names"`，
    带 `note`（说明）和 `alt`（旧称/别称，如 Владивосток 也作海参崴）；
 3. 都没有 → `zh = ""`，界面显示「未收录」——**不编造释义**。
 
@@ -215,10 +219,12 @@ set YASNO_T5_MODEL=D:\models\t5-ru-zh      # PowerShell: $env:YASNO_T5_MODEL="D:
 **扩充词典**：往 `dict_core.tsv` 加一行即可，然后 `python -m pytest yasno_reader/tests -q` 确认没写错列。
 组合重音用 `\u0301`（在 Python 里 `"а\u0301"`，或直接输入 `а́`）。
 
-共享语料（[`corpus/data/`](../corpus/data)）：
-`names.tsv`（专名/地名/机构，473 条）、`terms.tsv`（术语，183 条）、`loanwords.tsv`（不变格/外来词，82 条）、
-`sentences.tsv`（原创例句 65 条）、`eval_benchmark_v1.tsv`（评测集 32 条）。
-本包通过 `dictionary._corpus_module()` 按需导入（没有 corpus 包时也能独立运行，只是查不到译名）。
+共享语料来自独立项目 [**yasno-corpus**](https://github.com/Ningqifeng2026/yasno-corpus)（v1.4.0 规模，数据 CC-BY-4.0）：
+`names.tsv`（专名/地名/机构，734 条）、`terms.tsv`（术语，362 条）、`loanwords.tsv`（不变格/外来词，170 条）、
+`sentences.tsv`（俄汉平行句，380 条，A1–C2）、`eval_benchmark_v1.tsv`（评测集，144 条）。
+本包目前只查其中的 **`names.tsv`**（专名规范译名）；通过 `dictionary._corpus_module()` 按需导入
+（查找顺序：已安装的 `yasno_corpus` 包 → 同级目录 `..\yasno-corpus`），没有语料库时也能独立运行，只是查不到译名。
+安装：`pip install git+https://github.com/Ningqifeng2026/yasno-corpus.git`。
 
 ---
 
@@ -273,5 +279,5 @@ python -m pytest yasno_reader/tests -q      # 50 个测试，几秒
 
 - 代码：**GPL-3.0**（与仓库根 `LICENSE` 一致），© 2026 大连逍遥游咨询服务有限公司（Yasno project）。
 - 本文档与 `data/` 下的自建数据：**CC-BY-4.0**（署名：Yasno project / 大连逍遥游咨询服务有限公司 and contributors）。
-- 通过 `corpus/` 提供的译名/术语/例句：见 [`corpus/README.md`](../corpus/README.md)（数据 CC-BY-4.0；Tatoeba 来源 CC-BY-2.0-FR）。
+- 通过 [yasno-corpus](https://github.com/Ningqifeng2026/yasno-corpus) 提供的译名/术语/例句：见其 [README](https://github.com/Ningqifeng2026/yasno-corpus#readme)（数据 CC-BY-4.0；Tatoeba 来源 CC-BY-2.0-FR）。
 - 第三方：pymorphy3（MIT）、OpenCorpora 词典（CC-BY-SA 3.0）、ruaccent（MIT，仅作为可选依赖，不随仓库分发模型权重）、pypdf（BSD-3）。
