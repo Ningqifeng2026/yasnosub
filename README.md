@@ -377,12 +377,13 @@ flowchart TD
 
 ## 配套项目：Yasno Reader 与独立俄汉语料库
 
-主程序负责"听"，仓库里的子包负责"读"，开放俄汉语料库则是独立的姊妹项目，同样**本地离线、不上传文本**：
+主程序负责"听"，仓库里的子包负责"读"，开放俄汉语料库与词形填空练习生成器则是独立的姊妹项目，同样**本地离线、不上传文本**：
 
 | 项目 | 做什么 | 入口 |
 |---|---|---|
 | [`yasno_reader/`](yasno_reader/README.md) | **俄语精读阅读器**：导入 EPUB / TXT / Markdown / HTML / PDF，点词看 **变格还原 + 重音 + 中文释义 + 语法格**，生词一键导出 Anki | `python -m yasno_reader serve`（浏览器）<br>`python -m yasno_reader analyze "…"`（命令行）|
 | [**yasno-corpus**](https://github.com/Ningqifeng2026/yasno-corpus)（独立仓库） | **开放俄汉平行语料库（数据 CC-BY-4.0）**：平行句 380（A1–C2）/ 评测集 144 / 专名 734 / 术语 362 / 外来词 170 + BLEU/chrF 评测脚本 + SQLite/JSONL 发行产物。阅读器的专名规范译名即来自这里（可选依赖，未安装时自动降级） | `pip install git+https://github.com/Ningqifeng2026/yasno-corpus.git`<br>`python -m yasno_corpus.validate` |
+| [**yasno-drill**](https://github.com/Ningqifeng2026/yasno-drill)（独立仓库） | **俄语词形填空练习生成器**：从句子自动挖空可练词形（格/数/性/时/人称），导出单文件离线 HTML 测验、Anki 友好 TSV、JSON；句源可用本仓库语料或任意文本，可选调用 `yasno_reader` 词典取释义 | `pip install git+https://github.com/Ningqifeng2026/yasno-drill.git`<br>`python -m yasno_drill generate --source corpus --count 20 --out drill.html` |
 
 用精读功能只需再装一小套本地依赖（约 60 MB，不需要显卡）：
 
@@ -393,7 +394,7 @@ pip install pypdf                               # 可选：读 PDF
 ```
 
 > 只有在阅读器里点词查询时才依赖这些包；**字幕主程序的安装与运行完全不受影响**。
-> 详细说明：[yasno_reader/README.md](yasno_reader/README.md) ｜ [yasno-corpus README](https://github.com/Ningqifeng2026/yasno-corpus#readme)。
+> 详细说明：[yasno_reader/README.md](yasno_reader/README.md) ｜ [yasno-corpus README](https://github.com/Ningqifeng2026/yasno-corpus#readme) ｜ [yasno-drill README](https://github.com/Ningqifeng2026/yasno-drill#readme)。
 
 ---
 
