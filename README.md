@@ -382,7 +382,7 @@ flowchart TD
 | 项目 | 做什么 | 入口 |
 |---|---|---|
 | [**yasno-reader**](https://github.com/Ningqifeng2026/yasno-reader)（独立仓库） | **俄语精读阅读器**：导入 EPUB / TXT / Markdown / HTML / PDF，点词看 **变格还原 + 重音 + 中文释义 + 语法格**，生词一键导出 Anki | `pip install git+https://github.com/Ningqifeng2026/yasno-reader.git`<br>`yasno-reader serve`（浏览器）<br>`yasno-reader analyze "…"`（命令行）|
-| [**yasno-corpus**](https://github.com/Ningqifeng2026/yasno-corpus)（独立仓库） | **开放俄汉平行语料库（数据 CC-BY-4.0）**：平行句 601（A1–C2）/ 评测集 180 / 专名 1000 / 术语 500 / 外来词 250 + 分布统计 `yasno-stats` + 质量体检 `yasno-audit` + BLEU/chrF 评测脚本 + SQLite/JSONL 发行产物。阅读器的专名规范译名即来自这里（可选依赖，未安装时自动降级） | `pip install git+https://github.com/Ningqifeng2026/yasno-corpus.git`<br>`python -m yasno_corpus.validate`<br>`python -m yasno_corpus.stats`<br>`python -m yasno_corpus.audit` |
+| [**yasno-corpus**](https://github.com/Ningqifeng2026/yasno-corpus)（独立仓库） | **开放俄汉平行语料库（数据 CC-BY-4.0）**：平行句 601（A1–C2）/ 评测集 180 / 专名 1000 / 术语 500 / 外来词 250 / 带重音的详细词库 914 + 分布统计 `yasno-stats` + 质量体检 `yasno-audit` + BLEU/chrF 评测脚本 + SQLite/JSONL 发行产物。阅读器的专名规范译名即来自这里（可选依赖，未安装时自动降级） | `pip install git+https://github.com/Ningqifeng2026/yasno-corpus.git`<br>`python -m yasno_corpus.validate`<br>`python -m yasno_corpus.stats`<br>`python -m yasno_corpus.audit` |
 | [**yasno-drill**](https://github.com/Ningqifeng2026/yasno-drill)（独立仓库） | **俄语词形填空练习生成器**：从句子自动挖空可练词形（格/数/性/时/人称），导出单文件离线 HTML 测验、Anki 友好 TSV、JSON；句源可用本仓库语料或任意文本，可选调用 `yasno_reader` 词典取释义 | `pip install git+https://github.com/Ningqifeng2026/yasno-drill.git`<br>`python -m yasno_drill generate --source corpus --count 20 --out drill.html` |
 
 用精读功能只需装阅读器本体（约 60 MB，不需要显卡）：
