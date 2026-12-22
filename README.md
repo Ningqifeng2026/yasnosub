@@ -382,7 +382,7 @@ flowchart TD
 | 项目 | 做什么 | 入口 |
 |---|---|---|
 | [`yasno_reader/`](yasno_reader/README.md) | **俄语精读阅读器**：导入 EPUB / TXT / Markdown / HTML / PDF，点词看 **变格还原 + 重音 + 中文释义 + 语法格**，生词一键导出 Anki | `python -m yasno_reader serve`（浏览器）<br>`python -m yasno_reader analyze "…"`（命令行）|
-| [**yasno-corpus**](https://github.com/Ningqifeng2026/yasno-corpus)（独立仓库） | **开放俄汉平行语料库（数据 CC-BY-4.0）**：平行句 300 / 评测集 100 / 专名 636 / 术语 297 / 外来词 150 + BLEU/chrF 评测脚本 + SQLite/JSONL 发行产物。阅读器的专名规范译名即来自这里（可选依赖，未安装时自动降级） | `pip install git+https://github.com/Ningqifeng2026/yasno-corpus.git`<br>`python -m yasno_corpus.validate` |
+| [**yasno-corpus**](https://github.com/Ningqifeng2026/yasno-corpus)（独立仓库） | **开放俄汉平行语料库（数据 CC-BY-4.0）**：平行句 340（A1–C2）/ 评测集 124 / 专名 700 / 术语 332 / 外来词 150 + BLEU/chrF 评测脚本 + SQLite/JSONL 发行产物。阅读器的专名规范译名即来自这里（可选依赖，未安装时自动降级） | `pip install git+https://github.com/Ningqifeng2026/yasno-corpus.git`<br>`python -m yasno_corpus.validate` |
 
 用精读功能只需再装一小套本地依赖（约 60 MB，不需要显卡）：
 
